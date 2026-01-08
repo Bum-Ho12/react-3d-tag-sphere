@@ -5,6 +5,7 @@ import './App.css'
 
 function App() {
     const [enablePulse, setEnablePulse] = useState(false)
+    const [mode, setMode] = useState<'sphere' | 'horizontal'>('sphere')
 
     const tags: Tag[] = [
         { src: 'https://cdn.iconscout.com/icon/free/png-256/react-1-282599.png', size: 60 },
@@ -29,6 +30,13 @@ function App() {
                     />
                     Enable Pulse (Reset on Leave)
                 </label>
+                <label style={{ marginLeft: '20px' }}>
+                    <input
+                        type="checkbox"
+                        onChange={(e) => setMode(e.target.checked ? 'horizontal' : 'sphere')}
+                    />
+                    Horizontal Mode
+                </label>
             </div>
             <div style={{ width: '600px', height: '600px', border: '1px solid #333' }}>
                 <TagCloudCanvas
@@ -36,6 +44,7 @@ function App() {
                     width={600}
                     height={600}
                     enablePulse={enablePulse}
+                    mode={mode}
                 />
             </div>
         </div>

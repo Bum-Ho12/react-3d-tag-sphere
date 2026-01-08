@@ -207,7 +207,6 @@ const TagCloudCanvas: React.FC<GlobeTagCloudProps> = ({
             const cos = Math.cos(angle);
             const sin = Math.sin(angle);
 
-            let rx, ry;
             if (mode === 'horizontal') {
                 // Force rotation around Y axis
                 // Axis vector (0, 1, 0)
@@ -247,8 +246,8 @@ const TagCloudCanvas: React.FC<GlobeTagCloudProps> = ({
 
             } else {
                 // Sphere logic
-                rx = rotationRef.current.x;
-                ry = rotationRef.current.y;
+                const rx = rotationRef.current.x;
+                const ry = rotationRef.current.y;
 
                 positionsRef.current.forEach(p => {
                     const { x, y, z } = p;
